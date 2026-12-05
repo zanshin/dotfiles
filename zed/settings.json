@@ -60,12 +60,12 @@
   "formatter": "auto",
   "buffer_font_family": "Intel One Mono",
   "ui_font_family": "Hack Nerd Font Mono",
-  "ui_font_size": 15,
+  "ui_font_size": 14,
   "terminal": {
-    "dock": "bottom",
+    "dock": "right",
     "copy_on_select": true,
     "font_family": "Hack Nerd Font Mono",
-    "font_size": 15,
+    "font_size": 13,
   },
   "toolbar": {
     "breadcrumbs": true,
@@ -104,7 +104,7 @@
       "default": "allow",
     },
   },
-  "agent_buffer_font_size": 15,
+  "agent_buffer_font_size": 14,
   "telemetry": {
     "diagnostics": false,
     "metrics": false,
