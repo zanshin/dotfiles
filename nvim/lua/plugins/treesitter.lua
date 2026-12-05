@@ -22,14 +22,13 @@ local langs = {
 
 return {
 	-- "nvim-treesitter/nvim-treesitter",
-	"neovim-treesitter/nvim-treesitter",
-	-- branch = "master",
-	branch = "main",
+	"nvim-treesitter/nvim-treesitter",
+	lazy = false,
 	build = ":TSUpdate",
-	dependencies = {
-		"neovim-treesitter/treesitter-parser-registry",
-		"nvim-lua/plenary.nvim",
-	},
+	-- dependencies = {
+	-- 	"neovim-treesitter/treesitter-parser-registry",
+	-- 	"nvim-lua/plenary.nvim",
+	-- },
 	config = function()
 		require("nvim-treesitter").setup({
 			install_dir = vim.fn.stdpath("data") .. "/site",
