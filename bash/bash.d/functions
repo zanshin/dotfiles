@@ -68,10 +68,26 @@ function repo {
 # Hugo
 # deploy [--go]: rsync public/ to pair (a dry run unless --go)
 function deploy {
-  local opts=(-azr --delete --include='.*' --stats --quiet --itemize-changes --log-file=rsync.log --log-file-format='%i %n%L')
-  [[ "$1" == "--go" ]] || opts+=(--dry-run)
-  rsync "${opts[@]}" public/ pair:~/public_html/zanshin
+  local opts=(-az --delete --stats --log-file=rsync.log --log-file-format='%i %n%L')
+  local mode="Dry run"
+  if [[ "$1" == "--go" ]]; then mode="Deployed"; else opts+=(--dry-run); fi
+
+  local start=$SECONDS stats
+  stats=$(rsync "${opts[@]}" public/ pair:~/public_html/zanshin) || { echo "rsync failed (exit $?)" >&2; return 1; }
+  local elapsed=$(( SECONDS - start ))
+
+  local sent deleted
+  sent=$(awk -F': ' '/^Number of (regular )?files transferred/ {print $2}' <<<"$stats")
+  deleted=$(awk -F': ' '/^Number of deleted files/ {sub(/ .*/, "", $2); print $2}' <<<"$stats")
+
+  printf '%s: %s files uploaded, %s deleted, %ds\n' "$mode" "${sent:-0}" "${deleted:-0}" "$elapsed"
 }
+
+# function deploy {
+#   local opts=(-azr --delete --include='.*' --stats --quiet --itemize-changes --log-file=rsync.log --log-file-format='%i %n%L')
+#   [[ "$1" == "--go" ]] || opts+=(--dry-run)
+#   rsync "${opts[@]}" public/ pair:~/public_html/zanshin
+# }
 
 # drafts: list content files marked as drafts
 function drafts { grep -rliE '^draft *[:=] *true' content/; }
