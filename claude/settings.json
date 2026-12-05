@@ -1,0 +1,68 @@
+i{
+  "model": "sonnet",
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "gopls-lsp@claude-plugins-official": true
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "permissions": {
+    "allow": [
+      "Bash(jj status:*)",
+      "Bash(jj log:*)",
+      "Bash(jj diff:*)",
+      "Bash(jj show:*)",
+      "Bash(jj file list:*)",
+      "Bash(jj root:*)",
+      "Bash(jj describe:*)",
+      "Bash(jj new:*)",
+      "Bash(jj edit:*)",
+      "Bash(jj restore:*)",
+      "Bash(jj squash:*)",
+      "Bash(jj rebase:*)",
+      "Bash(jj abandon:*)",
+      "Bash(jj evolog:*)",
+      "Bash(jj op log:*)",
+      "Bash(jj operation log:*)",
+      "Bash(jj undo:*)",
+      "Bash(jj bookmark list:*)",
+      "Bash(jj bookmark create:*)",
+      "Bash(jj bookmark move:*)",
+      "Bash(jj bookmark advance:*)",
+      "Bash(jj bookmark set:*)",
+      "Bash(jj bookmark rename:*)",
+      "Bash(jj git fetch:*)",
+      "Bash(jj config get:*)",
+      "Bash(jj config list:*)"
+    ],
+    "deny": [
+      "Bash(git:*)",
+      "Bash(jj resolve:*)",
+      "Bash(jj diffedit:*)",
+      "Bash(jj arrange:*)"
+    ],
+    "ask": [
+      "Bash(jj bookmark delete:*)",
+      "Bash(jj bookmark forget:*)",
+      "Bash(jj bookmark track:*)",
+      "Bash(jj bookmark untrack:*)",
+      "Bash(jj git push:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
